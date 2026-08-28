@@ -3,7 +3,7 @@ name: Auto Create PR
 on:
   push:
     branches:
-      - dev
+      - master
 
 # Es necesario otorgar permisos explícitos para crear Pull Requests
 permissions:
@@ -22,16 +22,16 @@ jobs:
           # GITHUB_TOKEN se genera automáticamente, no necesitas configurarlo como secret manual
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # 1. Verifica si ya existe un PR abierto desde dev hacia main para evitar errores
-          PR_EXISTS=$(gh pr list --head dev --base main --state open --json url --jq 'length')
+          # 1. Verifica si ya existe un PR abierto desde master hacia main para evitar errores
+          PR_EXISTS=$(gh pr list --head master --base main --state open --json url --jq 'length')
           
           if [ "$PR_EXISTS" -eq "0" ]; then
             # 2. Crea el PR si no existe
             gh pr create \
               --base main \
-              --head dev \
-              --title "Automated PR: Cambios desde dev a main" \
-              --body "Este Pull Request fue generado automáticamente tras un push en la rama \`dev\`."
+              --head master \
+              --title "Automated PR: Cambios desde master a main" \
+              --body "Este Pull Request fue generado automáticamente tras un push en la rama \`master\`."
             
             echo "Pull Request creado exitosamente."
           else
